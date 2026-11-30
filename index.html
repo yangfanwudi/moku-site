@@ -5,14 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>墨库 Moku · 单文件 Markdown 知识库与敏捷看板</title>
 <meta name="description" content="墨库是一个双击 index.html 即可使用的单文件离线应用：Markdown 双栏实时编辑、GFM 表格与任务列表、代码高亮、KaTeX 公式、敏捷看板拖拽、IndexedDB 本地持久化、JSON/ZIP 备份导入导出。">
-<meta name="theme-color" content="#6366f1">
+<meta name="theme-color" content="#4f46e5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-family='sans-serif' font-size='52' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3E墨%3C/text%3E%3C/svg%3E">
+<!-- 应用依赖库经 jsdelivr CDN 加载（见下载区说明），提前建立连接 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="墨库 Moku · 单文件 Markdown 知识库与敏捷看板">
 <meta property="og:description" content="双击 index.html 即用的单文件离线应用：Markdown 双栏实时编辑、敏捷看板拖拽、IndexedDB 持久化、JSON/ZIP 备份。">
-<meta property="og:image" content="https://yangfanwudi.github.io/moku-site/assets/og-image.png">
+<meta property="og:image" content="https://moku.vocabfan.online/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="墨库 Moku — 单文件 Markdown 知识库与敏捷看板界面">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="墨库 Moku">
@@ -21,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="墨库 Moku · 单文件 Markdown 知识库与敏捷看板">
 <meta name="twitter:description" content="双击 index.html 即用的单文件离线应用：Markdown 双栏实时编辑、敏捷看板拖拽、IndexedDB 持久化、JSON/ZIP 备份。">
-<meta name="twitter:image" content="https://yangfanwudi.github.io/moku-site/assets/og-image.png">
+<meta name="twitter:image" content="https://moku.vocabfan.online/assets/og-image.png">
 
 <script type="application/ld+json">
 {
@@ -42,9 +49,9 @@
   --ink-900: #0f172a;
   --ink-700: #1e293b;
   --ink-500: #475569;
-  --ink-400: #94a3b8;
+  --ink-400: #64748b; /* 原 #94a3b8 对比度 2.49:1 不达标；slate-500 在浅底 4.3:1+ */
   --brand: #4f46e5;
-  --brand-500: #6366f1;
+  --brand-500: #4f46e5; /* 原 #6366f1 白字仅 4.46:1；indigo-600 达 6.29:1 */
   --brand-100: #e0e7ff;
   --brand-50: #eef2ff;
   --fuchsia: #a855f7;
@@ -102,8 +109,7 @@ h2.sec-title { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 800; color:
 }
 .skip-link:focus { left: 0; }
 
-/* ============ 顶栏（毛玻璃，呼应应用本体） ============ */
-.site-header {
+/* ============ 顶栏（毛玻璃，呼应应用本体） ============ */.site-header {
   position: sticky; top: 0; z-index: 100;
   background: rgba(255, 255, 255, .72);
   backdrop-filter: blur(18px) saturate(1.5);
@@ -115,7 +121,7 @@ h2.sec-title { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 800; color:
 .brand .mark {
   width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg, #6366f1, #a855f7);
+  background: linear-gradient(135deg, #4f46e5, #9333ea);
   color: #fff; font-size: .95rem; font-weight: 800;
   box-shadow: 0 4px 14px -4px rgba(99, 102, 241, .55);
 }
@@ -123,7 +129,8 @@ h2.sec-title { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 800; color:
 .main-nav { display: flex; gap: 4px; margin-left: auto; }
 .main-nav a {
   color: var(--ink-500); font-size: .88rem; font-weight: 600;
-  padding: 8px 12px; border-radius: 10px; transition: all .15s ease;
+  padding: 10px 14px; border-radius: 10px; transition: all .15s ease;
+  min-height: 24px; display: inline-flex; align-items: center;
 }
 .main-nav a:hover { color: var(--brand-500); background: rgba(99, 102, 241, .08); }
 .header-actions { display: flex; align-items: center; gap: 10px; margin-left: 4px; }
@@ -136,14 +143,15 @@ h2.sec-title { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 800; color:
 .lang-toggle button {
   border: none; background: transparent; cursor: pointer;
   font: 700 .78rem/1 var(--font); color: var(--ink-500);
-  padding: 6px 11px; border-radius: 8px; transition: all .15s ease;
+  padding: 9px 13px; min-width: 40px; min-height: 32px;
+  border-radius: 8px; transition: all .15s ease;
 }
 .lang-toggle button.on { background: var(--brand-500); color: #fff; box-shadow: 0 2px 8px -2px rgba(99, 102, 241, .6); }
 .lang-toggle button:not(.on):hover { color: var(--brand-500); }
 
 .nav-cta {
   display: inline-flex; align-items: center; gap: 6px;
-  background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff;
+  background: linear-gradient(135deg, #4f46e5, #9333ea); color: #fff;
   font-size: .86rem; font-weight: 700; padding: 9px 16px; border-radius: 11px;
   box-shadow: 0 6px 18px -6px rgba(99, 102, 241, .55);
   transition: transform .15s ease, box-shadow .15s ease;
@@ -159,14 +167,14 @@ h2.sec-title { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 800; color:
   margin: 14px 0 18px;
 }
 .hero h1 .grad {
-  background: linear-gradient(120deg, #6366f1 10%, #a855f7 55%, #0ea5e9 95%);
+  background: linear-gradient(120deg, #4f46e5 10%, #9333ea 55%, #0284c7 95%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .hero .lede { color: var(--ink-500); font-size: 1.02rem; max-width: 520px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 .btn-primary {
   display: inline-flex; align-items: center; gap: 9px;
-  background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff;
+  background: linear-gradient(135deg, #4f46e5, #9333ea); color: #fff;
   font-size: .98rem; font-weight: 700; padding: 13px 24px; border-radius: 13px;
   box-shadow: 0 10px 26px -8px rgba(99, 102, 241, .6);
   transition: transform .15s ease, box-shadow .15s ease;
@@ -226,8 +234,8 @@ h2.sec-title { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 800; color:
 }
 .mock-pane.src .c { color: #7c3aed; font-weight: 700; }
 .mock-pane.src .dim { color: var(--ink-400); }
-.mock-pane.pv h4 { color: var(--ink-900); font-size: 1.02rem; font-weight: 800; padding-bottom: .3em; border-bottom: 2px solid var(--brand-100); margin-bottom: 10px; }
-.mock-pane.pv h5 { color: var(--ink-900); font-size: .84rem; font-weight: 800; margin: 12px 0 6px; }
+.mock-pane.pv .pv-title { display: block; color: var(--ink-900); font-size: 1.02rem; font-weight: 800; padding-bottom: .3em; border-bottom: 2px solid var(--brand-100); margin-bottom: 10px; }
+.mock-pane.pv .pv-sub { display: block; color: var(--ink-900); font-size: .84rem; font-weight: 800; margin: 12px 0 6px; }
 .mock-pane.pv .task { list-style: none; margin: 4px 0; }
 .mock-pane.pv .task li { display: flex; align-items: center; gap: 8px; margin: 5px 0; color: var(--ink-700); }
 .mock-cb { width: 14px; height: 14px; border-radius: 4px; border: 2px solid #a5b4fc; flex-shrink: 0; background: #fff; }
@@ -317,7 +325,7 @@ h2.sec-title { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 800; color:
 .backup-item h3 { display: flex; align-items: center; gap: 9px; font-size: .96rem; font-weight: 800; color: var(--ink-900); margin-bottom: 8px; }
 .backup-item h3 .n {
   width: 26px; height: 26px; border-radius: 9px; flex-shrink: 0;
-  background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff;
+  background: linear-gradient(135deg, #4f46e5, #9333ea); color: #fff;
   font-size: .8rem; display: inline-flex; align-items: center; justify-content: center;
 }
 .backup-item p { font-size: .86rem; color: var(--ink-500); }
@@ -338,7 +346,7 @@ h2.sec-title { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 800; color:
   counter-increment: step; content: counter(step);
   position: absolute; top: -16px; left: 20px;
   width: 34px; height: 34px; border-radius: 11px;
-  background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff;
+  background: linear-gradient(135deg, #4f46e5, #9333ea); color: #fff;
   font-weight: 800; font-size: .95rem;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 8px 18px -6px rgba(99, 102, 241, .55);
@@ -373,7 +381,7 @@ details.faq[open] summary::after { transform: rotate(45deg); }
 
 /* ============ 下载区 ============ */
 .dl-band {
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #a855f7 100%);
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #9333ea 100%);
   border-radius: 26px; padding: 52px 40px; color: #fff;
   position: relative; overflow: hidden;
   box-shadow: 0 24px 56px -18px rgba(79, 70, 229, .55);
@@ -418,16 +426,19 @@ details.faq[open] summary::after { transform: rotate(45deg); }
 .footer-brand .mark {
   width: 32px; height: 32px; border-radius: 9px;
   display: inline-flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff; font-size: .9rem; font-weight: 800;
+  background: linear-gradient(135deg, #4f46e5, #9333ea); color: #fff; font-size: .9rem; font-weight: 800;
 }
-.footer-tag { margin-top: 8px; font-size: .84rem; color: #94a3b8; }
+.footer-tag { margin-top: 8px; font-size: .84rem; color: #cbd5e1; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 22px; }
-.footer-nav a { color: #cbd5e1; font-size: .84rem; }
+.footer-nav a {
+  color: #cbd5e1; font-size: .84rem;
+  padding: 4px 0; display: inline-block; min-height: 24px;
+}
 .footer-nav a:hover { color: #fff; }
 .footer-line {
   margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(148, 163, 184, .18);
   display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-  font-size: .8rem; color: #94a3b8;
+  font-size: .8rem; color: #cbd5e1;
 }
 .footer-line .made { color: #e2e8f0; font-weight: 600; }
 
@@ -436,7 +447,7 @@ details.faq[open] summary::after { transform: rotate(45deg); }
   position: fixed; right: 18px; bottom: 18px; z-index: 90;
   display: inline-flex; align-items: center; gap: 7px;
   min-height: 44px;
-  background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff;
+  background: linear-gradient(135deg, #4f46e5, #9333ea); color: #fff;
   font-size: .86rem; font-weight: 700; padding: 10px 18px; border-radius: 999px;
   box-shadow: 0 10px 26px -8px rgba(99, 102, 241, .65);
   transition: transform .15s ease, box-shadow .15s ease;
@@ -456,6 +467,11 @@ details.faq[open] summary::after { transform: rotate(45deg); }
   .mock-pane.src { border-right: none; border-bottom: 1px solid rgba(226, 232, 240, .9); max-height: 210px; }
   .dl-inner { flex-direction: column; align-items: flex-start; }
 }
+/* 移动端导航：主链接换成横向滚动条而非整体隐藏（720px 以下仍隐藏，由锚点入口兜底） */
+@media (max-width: 960px) and (min-width: 721px) {
+  .main-nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .main-nav a { white-space: nowrap; flex: 0 0 auto; }
+}
 @media (max-width: 720px) {
   .main-nav { display: none; }
   section { padding: 54px 0; }
@@ -471,8 +487,8 @@ details.faq[open] summary::after { transform: rotate(45deg); }
   * { transition: none !important; }
 }
 </style>
-  <link rel="canonical" href="https://yangfanwudi.github.io/moku-site/">
-  <meta property="og:url" content="https://yangfanwudi.github.io/moku-site/">
+  <link rel="canonical" href="https://moku.vocabfan.online/">
+  <meta property="og:url" content="https://moku.vocabfan.online/">
 </head>
 <body>
 
@@ -481,9 +497,9 @@ details.faq[open] summary::after { transform: rotate(45deg); }
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="墨库 Moku">
-      <span class="mark">墨</span>
-      <span>墨库<small>MOKU</small></span>
+    <a class="brand" href="#top" aria-label="墨 墨库 MOKU 返回顶部 Back to top">
+      <span class="mark" aria-hidden="true">墨</span>
+      <span>墨库<small aria-hidden="true">MOKU</small></span>
     </a>
     <nav class="main-nav" aria-label="主导航">
       <a href="#features"><span data-lang="zh">功能特性</span><span data-lang="en">Features</span></a>
@@ -560,10 +576,10 @@ IndexedDB · <span class="c">md-knowledge-base</span>
 <span class="dim">#运维 #迁移</span></div>
           <div class="mock-pane pv">
             <span class="mock-pane-label" style="position:static;display:block;margin-bottom:6px;">Preview</span>
-            <h4 data-lang="zh">服务器迁移方案</h4><h4 data-lang="en">Server migration plan</h4>
-            <h5 data-lang="zh">待确认事项</h5><h5 data-lang="en">To confirm</h5>
+            <strong class="pv-title" data-lang="zh">服务器迁移方案</strong><strong class="pv-title" data-lang="en">Server migration plan</strong>
+            <strong class="pv-sub" data-lang="zh">待确认事项</strong><strong class="pv-sub" data-lang="en">To confirm</strong>
             <ul class="task">
-              <li><span class="mock-cb done"></span><span style="text-decoration:line-through;color:#94a3b8;" data-lang="zh">确认新机器配置</span><span style="text-decoration:line-through;color:#94a3b8;" data-lang="en">Confirm the new machine spec</span></li>
+              <li><span class="mock-cb done"></span><span style="text-decoration:line-through;color:#64748b;" data-lang="zh">确认新机器配置</span><span style="text-decoration:line-through;color:#64748b;" data-lang="en">Confirm the new machine spec</span></li>
               <li><span class="mock-cb"></span><span data-lang="zh">预约停机窗口</span><span data-lang="en">Book the maintenance window</span></li>
               <li><span class="mock-cb"></span><span data-lang="zh">通知相关同事</span><span data-lang="en">Notify the team</span></li>
             </ul>
@@ -915,7 +931,7 @@ IndexedDB · <span class="c">md-knowledge-base</span>
   </div>
   <style>
     .xfl{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem 1rem;margin:.8rem 0 0;padding:0;font-size:.85rem;line-height:1.7}
-    .xfl a{color:inherit;opacity:.78;text-decoration:none;border-bottom:1px solid currentColor}
+    .xfl a{color:inherit;opacity:.78;text-decoration:none;border-bottom:1px solid currentColor;padding:2px 0;min-height:24px;display:inline-block}
     .xfl a:hover,.xfl a:focus-visible{opacity:1}
     @media(max-width:420px){.xfl{font-size:.78rem;gap:.3rem .8rem}}
   </style>
