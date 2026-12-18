@@ -4,11 +4,11 @@
 
 站点主页：<https://moku.vocabfan.online/>
 
-![墨库首页](assets/screenshots/desktop-hero.png)
+![墨库首页](https://cdn.jsdelivr.net/gh/yangfanwudi/moku-site@544183044e2d8008dd71f847ca78a04ed0e10308/assets/screenshots/desktop-hero.png)
 
-![敏捷看板](assets/screenshots/desktop-kanban.png)
+![敏捷看板](https://cdn.jsdelivr.net/gh/yangfanwudi/moku-site@544183044e2d8008dd71f847ca78a04ed0e10308/assets/screenshots/desktop-kanban.png)
 
-![移动端视图](assets/screenshots/mobile-hero.png)
+![移动端视图](https://cdn.jsdelivr.net/gh/yangfanwudi/moku-site@544183044e2d8008dd71f847ca78a04ed0e10308/assets/screenshots/mobile-hero.png)
 
 ## 功能速览
 
